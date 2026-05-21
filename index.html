@@ -3,17 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1a1a1a">
+    <meta name="theme-color" content="#000000">
     <meta name="color-scheme" content="dark">
-    <meta name="description" content="KODY OS — o sistema operacional de IA para quem constrói. Instale uma vez. Sua IA vai conhecer tudo sobre você e nunca mais começar do zero.">
+    <meta name="description" content="KODY OS — o sistema operacional de IA para quem constrói. Instale uma vez. Sua IA conhece tudo sobre você e nunca mais começa do zero.">
     <meta property="og:title" content="KODY OS — Seu sistema operacional de IA">
     <meta property="og:description" content="Pare de repetir contexto. Instale o KODY OS e sua IA vai conhecer seus projetos, clientes e ferramentas para sempre.">
     <meta property="og:type" content="website">
     <title>KODY OS — Seu sistema operacional de IA</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body class="is-loading">
@@ -26,7 +25,7 @@
         <span class="site-bg-grid"></span>
     </div>
 
-    <!-- INTRO OVERLAY -->
+    <!-- INTRO OVERLAY — pure CSS, same timing as mazyos -->
     <div class="intro-overlay" id="introOverlay" aria-hidden="true">
         <div class="intro-rotator">
             <span class="intro-phrase intro-phrase-mais">
@@ -42,6 +41,20 @@
         </div>
     </div>
 
+    <header class="site-header">
+        <div class="container site-header-inner">
+            <a href="/" class="site-logo">KODY OS</a>
+            <nav class="site-nav">
+                <a href="#como-funciona">Como funciona</a>
+                <a href="#instalar">Instalar</a>
+                <a href="https://github.com/oileer/.kodyos" target="_blank" rel="noopener">GitHub</a>
+            </nav>
+            <a href="#instalar" class="nav-cta">
+                INSTALAR GRÁTIS <span class="btn-arrow">→</span>
+            </a>
+        </div>
+    </header>
+
     <main>
 
         <!-- HERO -->
@@ -49,55 +62,23 @@
             <span class="hero-top-light" aria-hidden="true"></span>
             <span class="hero-side-light" aria-hidden="true"></span>
 
-            <!-- Cyber Rabbit placeholder — troque por PNG com fundo transparente -->
-            <div class="hero-rabbit" aria-hidden="true">
-                <svg class="rabbit-svg" viewBox="0 0 300 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Orelhas -->
-                    <rect x="85" y="10" width="36" height="110" rx="18" fill="#1a1a1a" stroke="#FF4500" stroke-width="2"/>
-                    <rect x="180" y="10" width="36" height="110" rx="18" fill="#1a1a1a" stroke="#FF4500" stroke-width="2"/>
-                    <rect x="95" y="20" width="16" height="80" rx="8" fill="#FF4500" opacity="0.3"/>
-                    <rect x="190" y="20" width="16" height="80" rx="8" fill="#FF4500" opacity="0.3"/>
-                    <!-- Cabeça -->
-                    <ellipse cx="150" cy="155" rx="85" ry="80" fill="#111111" stroke="#FF4500" stroke-width="1.5"/>
-                    <!-- Olhos cyber -->
-                    <ellipse cx="118" cy="145" rx="16" ry="14" fill="#0a0a0a" stroke="#FF4500" stroke-width="1.5"/>
-                    <ellipse cx="182" cy="145" rx="16" ry="14" fill="#0a0a0a" stroke="#FF4500" stroke-width="1.5"/>
-                    <ellipse cx="118" cy="145" rx="8" ry="8" fill="#FF4500" opacity="0.9"/>
-                    <ellipse cx="182" cy="145" rx="8" ry="8" fill="#FF4500" opacity="0.9"/>
-                    <ellipse cx="121" cy="142" rx="3" ry="3" fill="white" opacity="0.8"/>
-                    <ellipse cx="185" cy="142" rx="3" ry="3" fill="white" opacity="0.8"/>
-                    <!-- Scan lines nos olhos -->
-                    <line x1="102" y1="145" x2="134" y2="145" stroke="#FF4500" stroke-width="0.5" opacity="0.4"/>
-                    <line x1="166" y1="145" x2="198" y2="145" stroke="#FF4500" stroke-width="0.5" opacity="0.4"/>
-                    <!-- Focinho -->
-                    <ellipse cx="150" cy="178" rx="18" ry="10" fill="#FF4500" opacity="0.15"/>
-                    <path d="M140 172 Q150 182 160 172" stroke="#FF4500" stroke-width="1.5" fill="none" opacity="0.6"/>
-                    <!-- Bigodes -->
-                    <line x1="90" y1="172" x2="132" y2="175" stroke="#FF4500" stroke-width="0.8" opacity="0.5"/>
-                    <line x1="90" y1="180" x2="132" y2="180" stroke="#FF4500" stroke-width="0.8" opacity="0.5"/>
-                    <line x1="168" y1="175" x2="210" y2="172" stroke="#FF4500" stroke-width="0.8" opacity="0.5"/>
-                    <line x1="168" y1="180" x2="210" y2="180" stroke="#FF4500" stroke-width="0.8" opacity="0.5"/>
-                    <!-- Corpo -->
-                    <ellipse cx="150" cy="295" rx="75" ry="70" fill="#111111" stroke="#FF4500" stroke-width="1.5"/>
-                    <!-- Detalhe tech no peito -->
-                    <rect x="120" y="265" width="60" height="35" rx="6" fill="#0a0a0a" stroke="#FF4500" stroke-width="1" opacity="0.8"/>
-                    <text x="150" y="278" text-anchor="middle" font-family="JetBrains Mono" font-size="7" fill="#FF4500" opacity="0.9">KODY</text>
-                    <text x="150" y="290" text-anchor="middle" font-family="JetBrains Mono" font-size="6" fill="#FF4500" opacity="0.6">v1.0.0</text>
-                    <!-- Patinhas -->
-                    <ellipse cx="100" cy="355" rx="28" ry="14" fill="#111111" stroke="#FF4500" stroke-width="1.2"/>
-                    <ellipse cx="200" cy="355" rx="28" ry="14" fill="#111111" stroke="#FF4500" stroke-width="1.2"/>
-                    <!-- Glow -->
-                    <ellipse cx="118" cy="145" rx="20" ry="18" fill="#FF4500" opacity="0.06"/>
-                    <ellipse cx="182" cy="145" rx="20" ry="18" fill="#FF4500" opacity="0.06"/>
-                </svg>
-            </div>
+            <!-- Substituir por PNG do coelho quando pronto -->
+            <img class="hero-bg-image" src="assets/rabbit.png" alt="" aria-hidden="true"
+                 width="900" height="900" decoding="async" fetchpriority="high"
+                 onerror="this.style.display='none'">
 
             <div class="hero-overlay" aria-hidden="true"></div>
 
-            <!-- Constelação SVG -->
+            <div class="hero-glitch" aria-hidden="true">
+                <span class="glitch-dot g-1"></span>
+                <span class="glitch-dot g-3"></span>
+                <span class="glitch-shift g-s1"></span>
+                <span class="glitch-scan glitch-scan-1"></span>
+            </div>
+
             <div class="hero-particles" aria-hidden="true">
                 <svg class="hero-constellation" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                    <g class="constellation-lines" stroke="rgba(255,69,0,0.15)" stroke-width="1" fill="none">
+                    <g class="constellation-lines" stroke="rgba(255,69,0,0.18)" stroke-width="1" fill="none">
                         <line x1="120" y1="180" x2="280" y2="120"/>
                         <line x1="280" y1="120" x2="450" y2="240"/>
                         <line x1="450" y1="240" x2="180" y2="380"/>
@@ -110,21 +91,16 @@
                         <line x1="180" y1="380" x2="340" y2="580"/>
                     </g>
                     <g class="constellation-stars" fill="#FF4500">
-                        <circle cx="120" cy="180" r="1.6" opacity="0.6"/>
-                        <circle cx="280" cy="120" r="2.2" opacity="0.8"/>
-                        <circle cx="450" cy="240" r="1.4" opacity="0.5"/>
-                        <circle cx="180" cy="380" r="1.8" opacity="0.7"/>
-                        <circle cx="620" cy="100" r="2" opacity="0.6"/>
-                        <circle cx="820" cy="260" r="1.6" opacity="0.5"/>
-                        <circle cx="1020" cy="180" r="2.4" opacity="0.9"/>
-                        <circle cx="1240" cy="300" r="1.5" opacity="0.6"/>
-                        <circle cx="1100" cy="480" r="1.8" opacity="0.7"/>
-                        <circle cx="1380" cy="420" r="2" opacity="0.5"/>
+                        <circle cx="120" cy="180" r="1.6"/><circle cx="280" cy="120" r="2.2"/>
+                        <circle cx="450" cy="240" r="1.4"/><circle cx="180" cy="380" r="1.8"/>
+                        <circle cx="620" cy="100" r="2"/><circle cx="820" cy="260" r="1.6"/>
+                        <circle cx="1020" cy="180" r="2.4"/><circle cx="1240" cy="300" r="1.5"/>
+                        <circle cx="1100" cy="480" r="1.8"/><circle cx="1380" cy="420" r="2"/>
                     </g>
                 </svg>
                 <span class="particle p-1"></span>
-                <span class="particle p-2"></span>
                 <span class="particle p-3"></span>
+                <span class="particle p-6"></span>
             </div>
 
             <div class="container hero-grid">
@@ -134,15 +110,18 @@
                         <span class="hero-eyebrow-line"></span>
                         <span>Sistema operacional de IA</span>
                     </div>
+
                     <h1 class="hero-title">
                         <span class="hero-title-line"><span class="word">Sua IA</span> <span class="word">finalmente</span></span>
                         <span class="hero-title-line"><span class="word">te</span> <em><span class="word">conhece.</span></em></span>
                     </h1>
+
                     <p class="hero-subtitle">
-                        Instale uma vez. Nunca mais explique seus projetos do zero.
+                        Instale uma vez. Nunca mais explique seus projetos, clientes e ferramentas do zero.
                     </p>
+
                     <div class="hero-cta">
-                        <a href="#instalar" class="btn btn-primary">
+                        <a href="#instalar" class="btn btn-tech">
                             INSTALAR GRÁTIS
                         </a>
                         <a href="https://github.com/oileer/.kodyos" class="btn btn-ghost" target="_blank" rel="noopener">
@@ -153,65 +132,32 @@
             </div>
         </section>
 
-        <!-- PROBLEMA -->
-        <section class="problem-section reveal">
-            <div class="container">
-                <div class="problem-grid">
-                    <div class="problem-card problem-card--bad">
-                        <span class="problem-label">Sem KODY OS</span>
-                        <div class="terminal-chat">
-                            <div class="chat-msg chat-msg--user">Preciso de ajuda no projeto X...</div>
-                            <div class="chat-msg chat-msg--ai">Claro! Pode me dar mais contexto sobre o projeto?</div>
-                            <div class="chat-msg chat-msg--user">É uma plataforma de disparo, usa Next.js, Firebase, Evolution API...</div>
-                            <div class="chat-msg chat-msg--ai">Entendido! E quais são os clientes envolvidos?</div>
-                            <div class="chat-msg chat-msg--user">😩</div>
-                        </div>
-                        <span class="problem-tag">Toda sessão. Todo dia.</span>
-                    </div>
-                    <div class="problem-card problem-card--good">
-                        <span class="problem-label">Com KODY OS</span>
-                        <div class="terminal-chat">
-                            <div class="chat-msg chat-msg--user">Preciso de ajuda no projeto X</div>
-                            <div class="chat-msg chat-msg--ai chat-msg--ai-kody">Já sei tudo sobre ele. Stack: Next.js + Firebase + Evolution API. Clientes ativos: 3. Quer que eu abra o contexto completo?</div>
-                            <div class="chat-msg chat-msg--user">Perfeito 🔥</div>
-                        </div>
-                        <span class="problem-tag problem-tag--good">Contexto automático. Sempre.</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
         <!-- COMO FUNCIONA -->
-        <section class="how-section">
+        <section class="method-showcase" id="como-funciona">
             <div class="container">
                 <div class="section-header reveal">
                     <h2>Como funciona</h2>
-                    <p class="section-sub">Três etapas. Cinco minutos. Sua IA nunca mais começa do zero.</p>
+                    <p class="section-sub">Cole o link, responda 4 perguntas. Seu CEO está pronto em menos de 5 minutos.</p>
                 </div>
+
                 <div class="steps-grid">
-                    <div class="step-card reveal">
+                    <div class="card reveal">
                         <span class="step-num">01</span>
-                        <h3>Cole o link</h3>
-                        <p>Abra o Claude Code, cole o link do repositório. O KODY OS inicializa automaticamente.</p>
-                        <div class="step-code">
-                            <code>https://github.com/oileer/.kodyos</code>
-                        </div>
+                        <h3>Cole o link no Claude Code</h3>
+                        <p>O KODY OS inicializa automaticamente e começa a entrevista.</p>
+                        <div class="step-code"><code>github.com/oileer/.kodyos</code></div>
                     </div>
-                    <div class="step-card reveal">
+                    <div class="card reveal">
                         <span class="step-num">02</span>
                         <h3>Responda a entrevista</h3>
-                        <p>O CEO te faz as perguntas certas sobre seus projetos, clientes e ferramentas.</p>
-                        <div class="step-code">
-                            <code>→ Qual o seu nome?<br>→ Quais projetos estão ativos?<br>→ Onde ficam suas pastas?</code>
-                        </div>
+                        <p>Seus projetos, clientes, ferramentas e pasta raiz. Nada mais.</p>
+                        <div class="step-code"><code>→ Nome e área<br>→ Projetos ativos<br>→ Ferramentas do dia a dia</code></div>
                     </div>
-                    <div class="step-card reveal">
+                    <div class="card reveal">
                         <span class="step-num">03</span>
-                        <h3>Seu CEO está pronto</h3>
-                        <p>A estrutura é criada automaticamente. Diga "Ative o CEO" e comece a orquestrar.</p>
-                        <div class="step-code">
-                            <code>.kodyos/<br>├── CEO.md<br>├── memoria/<br>└── agentes/</code>
-                        </div>
+                        <h3>CEO pronto. Orquestre tudo.</h3>
+                        <p>Sua estrutura é criada automaticamente. Diga "Ative o CEO" e comece.</p>
+                        <div class="step-code"><code>.kodyos/<br>├── CEO.md<br>├── memoria/<br>└── agentes/</code></div>
                     </div>
                 </div>
             </div>
@@ -223,8 +169,8 @@
 
                 <div class="cta-content reveal">
                     <h2>Sua IA tem memória agora.</h2>
-                    <p>O KODY OS cria uma pasta <code>.kodyos/</code> na raiz do seu computador. Ali fica tudo — seus projetos, clientes, agentes especializados.</p>
-                    <p>Toda vez que você abrir o Claude Code, ele lê esse contexto automaticamente.</p>
+                    <p>O KODY OS cria uma pasta <code>.kodyos/</code> na raiz do seu computador. Projetos, clientes, agentes especializados — tudo ali.</p>
+                    <p>Toda sessão começa com contexto. Sem repetição. Sem explicação.</p>
                     <ul class="feature-list">
                         <li><span class="check">✓</span> CEO orquestrador personalizado</li>
                         <li><span class="check">✓</span> Memória persistente entre sessões</li>
@@ -243,12 +189,13 @@
                                 <path d="M1.5 1H7.5L10.5 4V13H1.5V1Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
                                 <path d="M7.5 1V4H10.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
                             </symbol>
+                            <symbol id="ic-dotfolder" viewBox="0 0 16 13">
+                                <path d="M1 2.5C1 1.67 1.67 1 2.5 1H5.5L7 2.5H13.5C14.33 2.5 15 3.17 15 4V10.5C15 11.33 14.33 12 13.5 12H2.5C1.67 12 1 11.33 1 10.5V2.5Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1" stroke-linejoin="round" stroke-dasharray="2 1.5"/>
+                            </symbol>
                         </svg>
 
                         <div class="code-header">
-                            <span class="code-dot"></span>
-                            <span class="code-dot"></span>
-                            <span class="code-dot"></span>
+                            <span class="code-dot"></span><span class="code-dot"></span><span class="code-dot"></span>
                             <span class="code-filename">~/.kodyos</span>
                             <span class="code-header-meta"><span class="hm-dot"></span> CEO ativo · main</span>
                         </div>
@@ -266,6 +213,7 @@
                                         <path d="M5 7V13" stroke-linecap="round"/>
                                         <path d="M7 5H10C12 5 13 6.5 13 8.5" stroke-linecap="round"/>
                                     </svg>
+                                    <span class="ab-badge">2</span>
                                 </button>
                                 <button class="ab-item ab-item-run" aria-label="Run">
                                     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4">
@@ -277,66 +225,112 @@
                                 <div class="code-toolbar">
                                     <span class="toolbar-title">EXPLORER</span>
                                     <span class="toolbar-path">~ / .kodyos</span>
+                                    <span class="toolbar-actions">
+                                        <span class="toolbar-action">+</span>
+                                        <span class="toolbar-action">↻</span>
+                                        <span class="toolbar-action">⋯</span>
+                                    </span>
                                 </div>
+
                                 <div class="code-body folder-tree" id="folderTree">
                                     <ul class="tree-list">
                                         <li class="tree-item" data-default="open">
                                             <div class="tree-line">
-                                                <span class="tree-toggle">▾</span>
+                                                <span class="tree-toggle">▸</span>
                                                 <svg class="tree-icon"><use href="#ic-folder"/></svg>
                                                 <span class="tree-name">.kodyos/</span>
+                                                <span class="tree-comment">— seu sistema operacional</span>
                                             </div>
                                             <ul class="tree-children">
                                                 <li>
-                                                    <svg class="tree-icon tree-icon-file"><use href="#ic-file"/></svg>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
                                                     <span class="tree-leaf">CEO.md</span>
                                                     <span class="tree-mod tree-mod-updated">M</span>
                                                 </li>
-                                                <li class="tree-item">
-                                                    <div class="tree-line">
-                                                        <span class="tree-toggle">▾</span>
-                                                        <svg class="tree-icon"><use href="#ic-folder"/></svg>
-                                                        <span class="tree-name">memoria/</span>
-                                                        <span class="tree-comment">— contexto persistente</span>
-                                                    </div>
-                                                    <ul class="tree-children">
-                                                        <li>
-                                                            <svg class="tree-icon tree-icon-file"><use href="#ic-file"/></svg>
-                                                            <span class="tree-leaf">projetos.md</span>
-                                                        </li>
-                                                        <li>
-                                                            <svg class="tree-icon tree-icon-file"><use href="#ic-file"/></svg>
-                                                            <span class="tree-leaf">clientes.md</span>
-                                                            <span class="tree-mod tree-mod-added">+</span>
-                                                        </li>
-                                                    </ul>
+                                            </ul>
+                                        </li>
+                                        <li class="tree-item">
+                                            <div class="tree-line">
+                                                <span class="tree-toggle">▸</span>
+                                                <svg class="tree-icon"><use href="#ic-folder"/></svg>
+                                                <span class="tree-name">memoria/</span>
+                                                <span class="tree-comment">— contexto persistente</span>
+                                            </div>
+                                            <ul class="tree-children">
+                                                <li>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
+                                                    <span class="tree-leaf">projetos.md</span>
                                                 </li>
-                                                <li class="tree-item">
-                                                    <div class="tree-line">
-                                                        <span class="tree-toggle">▾</span>
-                                                        <svg class="tree-icon"><use href="#ic-folder"/></svg>
-                                                        <span class="tree-name">agentes/</span>
-                                                        <span class="tree-comment">— especializados</span>
-                                                    </div>
-                                                    <ul class="tree-children">
-                                                        <li>
-                                                            <svg class="tree-icon tree-icon-file"><use href="#ic-file"/></svg>
-                                                            <span class="tree-leaf">DEV.md</span>
-                                                        </li>
-                                                        <li>
-                                                            <svg class="tree-icon tree-icon-file"><use href="#ic-file"/></svg>
-                                                            <span class="tree-leaf">CRIATIVO.md</span>
-                                                        </li>
-                                                        <li>
-                                                            <svg class="tree-icon tree-icon-file"><use href="#ic-file"/></svg>
-                                                            <span class="tree-leaf">VENDAS.md</span>
-                                                            <span class="tree-mod tree-mod-added">+</span>
-                                                        </li>
-                                                    </ul>
+                                                <li>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
+                                                    <span class="tree-leaf">clientes.md</span>
+                                                    <span class="tree-mod tree-mod-added">+</span>
+                                                </li>
+                                                <li>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
+                                                    <span class="tree-leaf">ferramentas.md</span>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="tree-item">
+                                            <div class="tree-line">
+                                                <span class="tree-toggle">▸</span>
+                                                <svg class="tree-icon"><use href="#ic-folder"/></svg>
+                                                <span class="tree-name">agentes/</span>
+                                                <span class="tree-comment">— especializados</span>
+                                            </div>
+                                            <ul class="tree-children">
+                                                <li>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
+                                                    <span class="tree-leaf">DEV.md</span>
+                                                </li>
+                                                <li>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
+                                                    <span class="tree-leaf">CRIATIVO.md</span>
+                                                </li>
+                                                <li>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
+                                                    <span class="tree-leaf">VENDAS.md</span>
+                                                    <span class="tree-mod tree-mod-added">+</span>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li class="tree-item tree-item-claude">
+                                            <div class="tree-line">
+                                                <span class="tree-toggle">▸</span>
+                                                <svg class="tree-icon tree-icon-dot"><use href="#ic-dotfolder"/></svg>
+                                                <span class="tree-name">.claude/</span>
+                                                <span class="tree-comment">— skills + commands</span>
+                                            </div>
+                                            <ul class="tree-children">
+                                                <li>
+                                                    <svg class="tree-icon"><use href="#ic-folder"/></svg>
+                                                    <span class="tree-leaf">skills/</span>
+                                                </li>
+                                                <li>
+                                                    <svg class="tree-icon tree-icon-file ext-md"><use href="#ic-file"/></svg>
+                                                    <span class="tree-leaf">CLAUDE.md</span>
+                                                    <span class="tree-mod tree-mod-updated">M</span>
                                                 </li>
                                             </ul>
                                         </li>
                                     </ul>
+
+                                    <div class="code-prompt">
+                                        <span class="prompt-sigil">›</span>
+                                        <span class="prompt-cmd"><span class="prompt-cmd-bin">kody</span> load <span class="prompt-path">memoria/</span></span>
+                                        <span class="prompt-cursor"></span>
+                                    </div>
+                                </div>
+
+                                <div class="code-status">
+                                    <span class="status-item status-branch">main</span>
+                                    <span class="status-divider"></span>
+                                    <span class="status-item status-success"><span class="status-dot"></span>CEO ativo</span>
+                                    <span class="status-spacer"></span>
+                                    <span class="status-item">UTF-8</span>
+                                    <span class="status-divider"></span>
+                                    <span class="status-item">LF</span>
                                 </div>
                             </div>
                         </div>
@@ -346,25 +340,25 @@
             </div>
         </section>
 
-        <!-- CTA INSTALAR -->
+        <!-- INSTALAR -->
         <section class="install-section" id="instalar">
             <div class="container">
-                <div class="install-card reveal">
-                    <div class="install-rabbit" aria-hidden="true">🐰</div>
+                <div class="final-cta-card reveal">
+                    <span class="eyebrow">Acesso imediato</span>
                     <h2>Instale o KODY OS agora</h2>
                     <p>Open source. Gratuito. Funciona com Claude Code.</p>
                     <div class="install-cmd">
                         <code id="installCmd">https://github.com/oileer/.kodyos</code>
-                        <button class="copy-btn" onclick="copyInstall()" title="Copiar link">
+                        <button class="copy-btn" onclick="copyInstall()" title="Copiar">
                             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" width="16" height="16">
                                 <rect x="7" y="7" width="10" height="10" rx="2"/>
                                 <path d="M3 13V3h10"/>
                             </svg>
                         </button>
                     </div>
-                    <p class="install-hint">Cole esse link no chat do Claude Code. Ele faz o resto.</p>
-                    <a href="https://github.com/oileer/.kodyos" class="btn btn-primary btn-lg" target="_blank" rel="noopener">
-                        Ver repositório no GitHub
+                    <p class="install-hint">Cole no chat do Claude Code. Ele faz o resto.</p>
+                    <a href="https://github.com/oileer/.kodyos" class="btn btn-tech btn-tech--light" target="_blank" rel="noopener">
+                        ACESSAR REPOSITÓRIO
                     </a>
                 </div>
             </div>
@@ -373,16 +367,16 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <span class="footer-logo">KODY OS</span>
-            <span class="footer-sep">·</span>
-            <a href="https://x.com/eullerlolato_" target="_blank" rel="noopener">@eullerlolato_</a>
-            <span class="footer-sep">·</span>
-            <a href="https://github.com/oileer/.kodyos" target="_blank" rel="noopener">GitHub</a>
+        <div class="container footer-inner">
+            <p class="footer-logo">KODY OS</p>
+            <p class="footer-links">
+                <a href="https://x.com/eullerlolato_" target="_blank" rel="noopener">@eullerlolato_</a>
+                · <a href="https://github.com/oileer/.kodyos" target="_blank" rel="noopener">GitHub</a>
+            </p>
+            <p class="footer-copy">Open source. Feito por quem constrói, para quem constrói.</p>
         </div>
-        <p class="footer-copy">Open source. Feito por quem constrói, para quem constrói.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 </html>
