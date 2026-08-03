@@ -196,13 +196,87 @@ function copyInstall() {
     });
 }
 
-// ============ SMOOTH SCROLL ============
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-        const target = document.getElementById(anchor.getAttribute('href').slice(1));
-        if (target) {
-            e.preventDefault();
-            window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
-        }
+// ============ SMOOTH SCROLL (Lenis) + SNAP + PARALLAX ============
+// O header é fixo; toda posição de destino desconta a altura dele, senão o
+// título da seção para escondido atrás.
+const HEADER_OFFSET = 80;
+
+(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Sem Lenis (reduced-motion ou script da lib indisponível) as âncoras ainda
+    // precisam funcionar — aqui em salto seco, que é o que esse público espera.
+    if (reduced || typeof Lenis === 'undefined') {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                const target = document.getElementById(anchor.getAttribute('href').slice(1));
+                if (!target) return;
+                e.preventDefault();
+                window.scrollTo({
+                    top: target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET,
+                    behavior: reduced ? 'auto' : 'smooth',
+                });
+            });
+        });
+        return;
+    }
+
+    const lenis = new Lenis({
+        smoothWheel: true,
+        lerp: 0.1,
+        autoRaf: true,
+        anchors: { offset: -HEADER_OFFSET },
+        allowNestedScroll: true,
+        stopInertiaOnNavigate: true,
     });
-});
+
+    // ---- Snap entre seções ----
+    // 'proximity' só encaixa quando a rolagem já parou perto do início de uma
+    // seção; seção mais alta que a tela nunca prende o usuário no meio dela.
+    if (typeof Snap !== 'undefined') {
+        const snap = new Snap(lenis, {
+            type: 'proximity',
+            distanceThreshold: '12%',
+            duration: 0.8,
+        });
+
+        let removers = [];
+        const rebuildSnaps = () => {
+            removers.forEach(remove => remove());
+            removers = Array.from(document.querySelectorAll('main > section')).map(section =>
+                snap.add(Math.max(0, section.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET))
+            );
+        };
+
+        rebuildSnaps();
+        // As alturas mudam com resize e com fontes carregando depois do parse.
+        let resizeTimer;
+        addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(rebuildSnaps, 200);
+        }, { passive: true });
+        addEventListener('load', rebuildSnaps, { once: true });
+    }
+
+    // ---- Parallax do coelho do hero ----
+    // O valor entra na animação `hero-float` via --parallax-y (ver styles.css).
+    const rabbit = document.querySelector('.hero-bg-image');
+    if (!rabbit) return;
+
+    let raf = 0;
+    const update = () => {
+        raf = 0;
+        const vh = window.innerHeight;
+        const r = rabbit.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+
+        // -1 entrando por baixo, 0 no centro da tela, +1 saindo por cima
+        const progress = (r.top + r.height / 2 - vh / 2) / ((vh + r.height) / 2);
+        rabbit.style.setProperty('--parallax-y', `${(progress * 48).toFixed(1)}px`);
+    };
+
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll, { passive: true });
+})();

@@ -19,7 +19,9 @@
     --easing: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-html { scroll-behavior: smooth; }
+/* Com o Lenis no comando (<html class="lenis">) o smooth nativo precisa sair do
+   caminho; sem ele — reduced-motion, JS off — o nativo segue valendo. */
+html:not(.lenis) { scroll-behavior: smooth; }
 
 body {
     font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -266,9 +268,11 @@ p { color: var(--text-muted); }
     animation: hero-float 6s ease-in-out infinite;
     pointer-events: none;
 }
+/* O parallax entra como `--parallax-y` dentro da própria animação de flutuar —
+   um `transform` separado sobrescreveria o outro, já que é a mesma propriedade. */
 @keyframes hero-float {
-    0%,100% { transform: translateY(-50%) translateY(0); }
-    50% { transform: translateY(-50%) translateY(-14px); }
+    0%,100% { transform: translateY(-50%) translateY(var(--parallax-y, 0px)); }
+    50% { transform: translateY(-50%) translateY(calc(var(--parallax-y, 0px) - 14px)); }
 }
 
 /* Glitch */
